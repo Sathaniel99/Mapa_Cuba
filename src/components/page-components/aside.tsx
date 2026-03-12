@@ -1,4 +1,4 @@
-import { RippleButton } from "../animate-ui/components/buttons/ripple";
+import RippleButtonMy from '../ui/ripple-button';
 import cubaIcon from '../../assets/cuba_icon.png'
 import { useMap } from "@/context/leaflet/use-map";
 
@@ -37,9 +37,7 @@ export const Aside = () => {
                 <h1 className="border-b-2 border-white p-2 pt-0 w-full text-center text-xl font-bold">Provincias</h1>
                 <div className="w-full flex flex-col gap-2 my-2">
                     {provincias.map(province => (
-                        <RippleButton key={province.id} size={"sm"} onClick={() => handleProvinceClick(province.name)}>
-                            {province.name}
-                        </RippleButton>
+                        <RippleButtonMy key={province.id} children={province.name} size={"sm"} variant={"outline"} handled={() => handleProvinceClick(province.name)} />
                     ))}
                 </div>
             </div>
